@@ -1,0 +1,13 @@
+{
+  "name": "zhinengxitong",
+  "version": "1.0.0",
+  "description": "发票识别智能管理系统",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

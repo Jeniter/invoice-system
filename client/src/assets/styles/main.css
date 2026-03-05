@@ -1,0 +1,231 @@
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+:root {
+  --pink-primary: #E8677D;
+  --pink-deep: #8B3A4A;
+  --pink-sidebar: #EE9CA7;
+  --pink-light: #FFF0F3;
+  --pink-border: #F8C8D4;
+  --pink-card: #FFFFFF;
+  --pink-accent: #F2A6B3;
+  --pink-text: #5C2434;
+  --pink-text-light: #B07080;
+}
+
+html, body, #app {
+  height: 100%;
+  font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--pink-light);
+  color: var(--pink-text);
+  cursor: none;
+}
+
+.layout-container {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 320px;
+  background: linear-gradient(180deg, var(--pink-sidebar) 0%, #E8899A 100%);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.sidebar .logo {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 2px;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--pink-light);
+}
+
+.page-header {
+  height: 100px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  box-shadow: 0 2px 12px rgba(232, 103, 125, 0.08);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--pink-text);
+  border-bottom: 2px solid var(--pink-border);
+}
+
+.page-body {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-y: auto;
+  background: url('../image/bg.jpg') center / cover no-repeat;
+  position: relative;
+}
+
+.page-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Element Plus 主题覆盖 */
+.el-card {
+  border-radius: 12px !important;
+  border: 1px solid var(--pink-border) !important;
+  box-shadow: 0 2px 12px rgba(232, 103, 125, 0.06) !important;
+}
+
+.el-card:hover {
+  box-shadow: 0 4px 20px rgba(232, 103, 125, 0.12) !important;
+}
+
+.el-button--primary {
+  background-color: var(--pink-primary) !important;
+  border-color: var(--pink-primary) !important;
+}
+
+.el-button--primary:hover {
+  background-color: #D4566C !important;
+  border-color: #D4566C !important;
+}
+
+.el-descriptions__label {
+  background-color: #FFF5F7 !important;
+  color: var(--pink-text) !important;
+  font-weight: 500 !important;
+}
+
+/* 统计卡片样式 */
+.stat-card {
+  text-align: center;
+  padding: 36px 20px;
+}
+
+.stat-card .stat-number {
+  font-size: 45px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.stat-card .stat-label {
+  font-size: 20px;
+  color: var(--pink-text-light);
+  font-weight: 500;
+}
+
+/* 上传区域样式 */
+.upload-area {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.upload-area .el-upload-dragger {
+  border: 2px dashed var(--pink-border) !important;
+  background-color: #FFF8FA !important;
+  border-radius: 12px !important;
+  transition: all 0.3s;
+}
+
+.upload-area .el-upload-dragger:hover {
+  border-color: var(--pink-primary) !important;
+  background-color: #FFF0F3 !important;
+}
+
+/* 识别结果卡片 */
+.result-card {
+  max-width: 900px;
+  margin: 24px auto 0;
+}
+
+/* 表格样式覆盖 */
+.el-table th.el-table__cell {
+  background-color: #FFF5F7 !important;
+  color: var(--pink-text) !important;
+  font-weight: 600 !important;
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: #FFFAFC !important;
+}
+
+/* 分页样式 */
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--pink-primary) !important;
+}
+
+/* 标签样式 */
+.el-tag--success {
+  background-color: #FFF0F3 !important;
+  border-color: var(--pink-border) !important;
+  color: var(--pink-primary) !important;
+}
+
+/* 对话框样式 */
+.el-dialog__header {
+  border-bottom: 1px solid var(--pink-border) !important;
+}
+
+/* 搜索栏卡片 */
+.search-card {
+  margin-bottom: 16px;
+  background: #fff;
+}
+
+/* 搜索栏内 Element Plus 控件字体与尺寸放大 */
+.page-body > div > .el-card:first-child .el-form--inline {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.page-body > div > .el-card:first-child .el-form-item {
+  margin-right: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.page-body > div > .el-card:first-child .el-form-item__label {
+  font-size: 18px !important;
+}
+
+.page-body > div > .el-card:first-child .el-input__inner,
+.page-body > div > .el-card:first-child .el-range-input,
+.page-body > div > .el-card:first-child .el-range-separator {
+  font-size: 18px !important;
+}
+
+.page-body > div > .el-card:first-child .el-button {
+  font-size: 18px !important;
+}
+
+/* 强制所有 Element Plus 弹出层也隐藏鼠标 */
+body *,
+[class^="el-"],
+[class*=" el-"] {
+  cursor: none !important;
+}
+
