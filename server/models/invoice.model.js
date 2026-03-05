@@ -4,10 +4,10 @@ const InvoiceModel = {
   // 插入发票记录
   async create(data) {
     const sql = `INSERT INTO invoices
-      (invoice_code, invoice_number, invoice_date, invoice_type,
-       buyer_name, buyer_tax_no, seller_name, seller_tax_no,
-       amount, tax_amount, total_amount, remarks,
-       image_path, image_data, raw_ocr_result)
+      (\`发票代码\`, \`发票号码\`, \`开票日期\`, \`发票类型\`,
+       \`购买方名称\`, \`购买方税号\`, \`销售方名称\`, \`销售方税号\`,
+       \`不含税金额\`, \`税额\`, \`价税合计\`, \`备注\`,
+       \`图片路径\`, \`图片数据\`, \`AI识别结果\`)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
     const params = [
       data.invoice_code, data.invoice_number, data.invoice_date, data.invoice_type,
@@ -25,18 +25,18 @@ const InvoiceModel = {
     let params = [];
 
     if (startDate) {
-      whereClauses.push('invoice_date >= ?');
+      whereClauses.push('`开票日期` >= ?');
       params.push(startDate);
     }
     if (endDate) {
-      whereClauses.push('invoice_date <= ?');
+      whereClauses.push('`开票日期` <= ?');
       params.push(endDate);
     }
     if (keyword) {
       whereClauses.push(`(
-        invoice_code LIKE ? OR invoice_number LIKE ? OR
-        buyer_name LIKE ? OR seller_name LIKE ? OR
-        invoice_type LIKE ? OR remarks LIKE ?
+        \`发票代码\` LIKE ? OR \`发票号码\` LIKE ? OR
+        \`购买方名称\` LIKE ? OR \`销售方名称\` LIKE ? OR
+        \`发票类型\` LIKE ? OR \`备注\` LIKE ?
       )`);
       const like = `%${keyword}%`;
       params.push(like, like, like, like, like, like);
@@ -50,12 +50,17 @@ const InvoiceModel = {
     const [countRows] = await pool.execute(countSql, params);
     const total = countRows[0].total;
 
-    // 查询列表（不返回 image_data，太大了）
-    const listSql = `SELECT id, invoice_code, invoice_number, invoice_date, invoice_type,
-      buyer_name, buyer_tax_no, seller_name, seller_tax_no,
-      amount, tax_amount, total_amount, remarks, image_path, created_at
+    // 查询列表（不返回 图片数据，太大了）
+    const listSql = `SELECT id,
+      \`发票代码\` as invoice_code, \`发票号码\` as invoice_number,
+      \`开票日期\` as invoice_date, \`发票类型\` as invoice_type,
+      \`购买方名称\` as buyer_name, \`购买方税号\` as buyer_tax_no,
+      \`销售方名称\` as seller_name, \`销售方税号\` as seller_tax_no,
+      \`不含税金额\` as amount, \`税额\` as tax_amount,
+      \`价税合计\` as total_amount, \`备注\` as remarks,
+      \`图片路径\` as image_path, \`创建时间\` as created_at
       FROM invoices ${whereStr}
-      ORDER BY created_at DESC
+      ORDER BY \`创建时间\` DESC
       LIMIT ? OFFSET ?`;
     const listParams = [...params, String(pageSize), String(offset)];
     const [rows] = await pool.execute(listSql, listParams);
@@ -65,9 +70,15 @@ const InvoiceModel = {
 
   // 根据ID查询单条发票
   async findById(id) {
-    const sql = `SELECT id, invoice_code, invoice_number, invoice_date, invoice_type,
-      buyer_name, buyer_tax_no, seller_name, seller_tax_no,
-      amount, tax_amount, total_amount, remarks, image_path, raw_ocr_result, created_at
+    const sql = `SELECT id,
+      \`发票代码\` as invoice_code, \`发票号码\` as invoice_number,
+      \`开票日期\` as invoice_date, \`发票类型\` as invoice_type,
+      \`购买方名称\` as buyer_name, \`购买方税号\` as buyer_tax_no,
+      \`销售方名称\` as seller_name, \`销售方税号\` as seller_tax_no,
+      \`不含税金额\` as amount, \`税额\` as tax_amount,
+      \`价税合计\` as total_amount, \`备注\` as remarks,
+      \`图片路径\` as image_path, \`AI识别结果\` as raw_ocr_result,
+      \`创建时间\` as created_at
       FROM invoices WHERE id = ?`;
     const [rows] = await pool.execute(sql, [id]);
     return rows[0] || null;
@@ -75,7 +86,7 @@ const InvoiceModel = {
 
   // 获取发票图片二进制数据
   async getImage(id) {
-    const sql = 'SELECT image_data, image_path FROM invoices WHERE id = ?';
+    const sql = 'SELECT `图片数据` as image_data, `图片路径` as image_path FROM invoices WHERE id = ?';
     const [rows] = await pool.execute(sql, [id]);
     return rows[0] || null;
   },
@@ -86,18 +97,18 @@ const InvoiceModel = {
     let params = [];
 
     if (startDate) {
-      whereClauses.push('invoice_date >= ?');
+      whereClauses.push('`开票日期` >= ?');
       params.push(startDate);
     }
     if (endDate) {
-      whereClauses.push('invoice_date <= ?');
+      whereClauses.push('`开票日期` <= ?');
       params.push(endDate);
     }
     if (keyword) {
       whereClauses.push(`(
-        invoice_code LIKE ? OR invoice_number LIKE ? OR
-        buyer_name LIKE ? OR seller_name LIKE ? OR
-        invoice_type LIKE ? OR remarks LIKE ?
+        \`发票代码\` LIKE ? OR \`发票号码\` LIKE ? OR
+        \`购买方名称\` LIKE ? OR \`销售方名称\` LIKE ? OR
+        \`发票类型\` LIKE ? OR \`备注\` LIKE ?
       )`);
       const like = `%${keyword}%`;
       params.push(like, like, like, like, like, like);
@@ -107,9 +118,9 @@ const InvoiceModel = {
 
     const sql = `SELECT
       COUNT(*) as totalCount,
-      COALESCE(SUM(total_amount), 0) as totalAmount,
-      COALESCE(SUM(amount), 0) as totalAmountWithoutTax,
-      COALESCE(SUM(tax_amount), 0) as totalTaxAmount
+      COALESCE(SUM(\`价税合计\`), 0) as totalAmount,
+      COALESCE(SUM(\`不含税金额\`), 0) as totalAmountWithoutTax,
+      COALESCE(SUM(\`税额\`), 0) as totalTaxAmount
       FROM invoices ${whereStr}`;
 
     const [rows] = await pool.execute(sql, params);
@@ -120,6 +131,12 @@ const InvoiceModel = {
   async deleteById(id) {
     const sql = 'DELETE FROM invoices WHERE id = ?';
     const [result] = await pool.execute(sql, [id]);
+    if (result.affectedRows > 0) {
+      const [rows] = await pool.execute('SELECT COUNT(*) as cnt FROM invoices');
+      if (rows[0].cnt === 0) {
+        await pool.execute('ALTER TABLE invoices AUTO_INCREMENT = 1');
+      }
+    }
     return result.affectedRows > 0;
   }
 };
